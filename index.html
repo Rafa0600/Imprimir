@@ -724,7 +724,7 @@
         while (Date.now() < fin) {
             await new Promise(r => setTimeout(r, 1500));
             let j; try { j = await api('/job?id=' + id); } catch (e) { continue; }
-            if (j.status === 'done') { toast('✅ Impreso en ' + DEST[target].nom + (cfg.copias > 1 ? ' (' + cfg.copias + ' copias)' : ''), 'ok'); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} return; }
+            if (j.status === 'printed' || j.status === 'done') { toast('✅ Impreso en ' + DEST[target].nom + (cfg.copias > 1 ? ' (' + cfg.copias + ' copias)' : ''), 'ok'); try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} return; }
             if (j.status === 'offline') { mostrarOffline(id, target); return; }
             if (j.status === 'error') { toast('⚠️ Error al imprimir: ' + (j.error || ''), 'err'); return; }
             if (j.status === 'cancelled' || j.status === 'expired') return;
