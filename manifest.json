@@ -2,7 +2,7 @@
   "name": "Mikra Imprimir",
   "short_name": "Imprimir",
   "description": "Imprimir texto en etiquetas y tickets - Mikra",
-  "id": "./",
+  "id": "/Imprimir/?app=imprimir",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
